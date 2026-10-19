@@ -148,7 +148,7 @@ void GlassBlurFilter::blurInto(const sk_sp<SkSurface>& drawSurface, sk_sp<SkShad
     drawSurface->getCanvas()->drawPaint(paint);
 }
 
-sk_sp<SkImage> GlassBlurFilter::generate(SkiaGpuContext* context, const uint32_t blurRadius,
+sk_sp<SkImage> GlassBlurFilter::generateTemporaryImage(SkiaGpuContext* context, const DisplaySettings&, const uint32_t blurRadius,
                                           const sk_sp<SkImage> input,
                                           const SkRect& blurRect) const {
     const float radius = blurRadius * 0.57735f;

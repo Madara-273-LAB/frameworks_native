@@ -23,7 +23,7 @@ namespace skia {
 
 PyramidBlurFilter::PyramidBlurFilter(RuntimeEffectManager& effectManager) : BlurFilter(effectManager) {}
 
-sk_sp<SkImage> PyramidBlurFilter::generate(SkiaGpuContext* context, const uint32_t blurRadius,
+sk_sp<SkImage> PyramidBlurFilter::generateTemporaryImage(SkiaGpuContext* context, const DisplaySettings&, const uint32_t blurRadius,
                                          const sk_sp<SkImage> input,
                                          const SkRect& blurRect) const {
     LOG_ALWAYS_FATAL_IF(context == nullptr, "%s: Needs GPU context", __func__);

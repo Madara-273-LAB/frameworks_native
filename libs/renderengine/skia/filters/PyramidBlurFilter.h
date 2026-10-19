@@ -27,7 +27,7 @@ public:
     explicit PyramidBlurFilter(RuntimeEffectManager& effectManager);
     ~PyramidBlurFilter() override = default;
 
-    sk_sp<SkImage> generate(SkiaGpuContext* context, uint32_t radius, const sk_sp<SkImage> blurInput,
+    sk_sp<SkImage> generateTemporaryImage(SkiaGpuContext* context, const DisplaySettings&, uint32_t radius, const sk_sp<SkImage> blurInput,
                             const SkRect& blurRect) const override;
 };
 

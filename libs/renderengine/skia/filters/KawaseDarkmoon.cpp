@@ -145,7 +145,7 @@ void KawaseDarkmoon::blurInto(const sk_sp<SkSurface>& drawSurface, sk_sp<SkShade
     drawSurface->getCanvas()->drawPaint(paint);
 }
 
-sk_sp<SkImage> KawaseDarkmoon::generate(SkiaGpuContext* context, const uint32_t blurRadius,
+sk_sp<SkImage> KawaseDarkmoon::generateTemporaryImage(SkiaGpuContext* context, const DisplaySettings&, const uint32_t blurRadius,
                                          const sk_sp<SkImage> input,
                                          const SkRect& blurRect) const {
     const float radius      = std::min(blurRadius * 0.57735f, 17.5f);

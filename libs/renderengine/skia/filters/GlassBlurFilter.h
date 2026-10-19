@@ -33,7 +33,7 @@ public:
     explicit GlassBlurFilter(RuntimeEffectManager& effectManager);
     virtual ~GlassBlurFilter() {}
 
-    sk_sp<SkImage> generate(SkiaGpuContext* context, const uint32_t radius,
+    sk_sp<SkImage> generateTemporaryImage(SkiaGpuContext* context, const DisplaySettings&, const uint32_t radius,
                             const sk_sp<SkImage> blurInput, const SkRect& blurRect) const override;
 
 private:

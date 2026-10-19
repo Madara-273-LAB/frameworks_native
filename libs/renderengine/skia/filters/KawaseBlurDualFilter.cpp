@@ -134,7 +134,7 @@ void KawaseBlurDualFilter::blurInto(const sk_sp<SkSurface>& drawSurface, sk_sp<S
     drawSurface->getCanvas()->drawPaint(paint);
 }
 
-sk_sp<SkImage> KawaseBlurDualFilter::generate(SkiaGpuContext* context, const uint32_t blurRadius,
+sk_sp<SkImage> KawaseBlurDualFilter::generateTemporaryImage(SkiaGpuContext* context, const DisplaySettings&, const uint32_t blurRadius,
                                               const sk_sp<SkImage> input,
                                               const SkRect& blurRect) const {
     // Apply a conversion factor of (1 / sqrt(3)) to match Skia's built-in blur as used by
