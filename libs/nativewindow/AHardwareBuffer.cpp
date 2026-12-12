@@ -163,6 +163,10 @@ static enum AHardwareBufferStatus filterStatus(status_t status) {
     }
 }
 
+// HAL_PIXEL_FORMAT_YCbCr_420_P010_VENUS: the 10-bit semi-planar format QTI camera and video
+// HALs hand out for IMPLEMENTATION_DEFINED streams with the 10-bit private usage bit.
+static constexpr int kQtiFormatYCbCr420P010Venus = 0x7FA30C0A;
+
 // ----------------------------------------------------------------------------
 // Public functions
 // ----------------------------------------------------------------------------
@@ -338,7 +342,8 @@ int AHardwareBuffer_lockPlanes(AHardwareBuffer* buffer, uint64_t usage,
         // plane
         if (format == AHARDWAREBUFFER_FORMAT_YCbCr_P010 ||
             format == AHARDWAREBUFFER_FORMAT_YCbCr_P210 ||
-            format == AHARDWAREBUFFER_FORMAT_YCbCr_422_I) {
+            format == AHARDWAREBUFFER_FORMAT_YCbCr_422_I ||
+            format == kQtiFormatYCbCr420P010Venus) {
             outPlanes->planes[0].pixelStride = 2;
         } else {
             outPlanes->planes[0].pixelStride = 1;
@@ -761,6 +766,7 @@ bool AHardwareBuffer_formatIsYuv(uint32_t format) {
         case AHARDWAREBUFFER_FORMAT_YCbCr_422_I:
         case AHARDWAREBUFFER_FORMAT_YCbCr_P010:
         case AHARDWAREBUFFER_FORMAT_YCbCr_P210:
+        case kQtiFormatYCbCr420P010Venus:
             return true;
         default:
             return false;
