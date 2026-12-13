@@ -2444,6 +2444,13 @@ void EventHub::openDeviceLocked(const std::string& devicePath) {
         configFile = propertyMapResult.value()->getString("configurationFile").value_or("<none>");
     }
 
+    // Leave devices reserved by their IDC (for example, Lindroid inputs) to their owner.
+    if (configuration && configuration->getBool("device.disabled").value_or(false)) {
+        ALOGI("Ignoring input device %s disabled by %s", devicePath.c_str(), configFile.c_str());
+        close(fd);
+        return;
+    }
+
     // Allocate device.  (The device object takes ownership of the fd at this point.)
     RawDeviceId deviceId = mNextDeviceId++;
     std::unique_ptr<Device> device =
