@@ -73,4 +73,3 @@ static inline struct tipc_hset* tipc_get_hset(struct tipc_port_ctx*) {
 static inline int tipc_remove_service(struct tipc_port_ctx*) {
     return 0;
 }
-
